@@ -1,3 +1,6 @@
+# code adapted on tutorials from:
+# https://www.geeksforgeeks.org/machine-learning/random-forest-regression-in-python/
+# https://www.geeksforgeeks.org/machine-learning/calculate-roc-auc-for-classification-algorithm-such-as-random-forest/ 
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
@@ -6,11 +9,6 @@ import seaborn as sns
 from sklearn.model_selection import StratifiedGroupKFold
 from sklearn.metrics import accuracy_score, confusion_matrix, f1_score, roc_auc_score, roc_curve, average_precision_score, precision_score, recall_score
 from sklearn.ensemble import RandomForestClassifier
-
-# code adapted on tutorials from:
-# https://www.geeksforgeeks.org/machine-learning/random-forest-regression-in-python/
-# https://www.geeksforgeeks.org/machine-learning/calculate-roc-auc-for-classification-algorithm-such-as-random-forest/ 
-
 
 df = pd.read_csv("dataset.csv")
 # print(df)
@@ -108,7 +106,9 @@ feature_importances_df = pd.DataFrame({
 
 
 # showing the importance of features (only positive for random forest)
+plt.figure(figsize=(8, min(12, max(3.5, len(feature_importances_df) * 0.22))))
 plt.barh(feature_importances_df['feature'], feature_importances_df['coefficient'])
+plt.yticks(fontsize=8)
 plt.xlabel('Feature Importance')
 plt.title('Feature Importance in Random Forest Classifier')
 plt.axvline(x=0, color='grey', linestyle='--', linewidth=0.8)

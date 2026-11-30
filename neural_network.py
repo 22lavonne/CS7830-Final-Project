@@ -71,7 +71,7 @@ sns.heatmap(conf_matrix, annot=True, fmt='g', cmap='Blues', cbar=False)
 plt.title('Confusion Matrix Heatmap')
 plt.xlabel('Predicted Labels')
 plt.ylabel('True Labels')
-# plt.show()
+plt.show()
 
 # metrics used: confusion matrix, f1 score, accuracy, precision, recall, auc_roc curve, mean average precision.
 
@@ -105,7 +105,7 @@ plt.xlabel("False Positive Rate")
 plt.ylabel("True Positive Rate")
 plt.title("ROC Curve")
 plt.legend()
-# plt.show()
+plt.show()
 
 print("Accuracy:", accuracy)
 print("Precision:", precision)

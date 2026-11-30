@@ -36,8 +36,8 @@ y = df.iloc[:,3].values
 df["program"] = df['file'].str.split('__').str[9]
 groups = df["program"]
 
-for g in groups:
-    print(g)
+# for g in groups:
+#     print(g)
 
 # stratified group k fold: keeps each program entirely within one fold, while balancing classes across folds
 cv = StratifiedGroupKFold(n_splits=5, shuffle=True, random_state=0)
@@ -106,7 +106,7 @@ plt.xlabel("False Positive Rate")
 plt.ylabel("True Positive Rate")
 plt.title("ROC Curve")
 plt.legend()
-# plt.show()
+plt.show()
 
 # get feature importances (fit one final pipeline on all the data)
 model = make_pipeline(StandardScaler(), LogisticRegression(max_iter=1000))
@@ -120,10 +120,11 @@ feature_importances_df = pd.DataFrame({
 }).sort_values(by='coefficient', ascending=False)
 
 # plotting the feature importances descending (includes both positive and negative values)
+plt.figure(figsize=(8, min(12, max(3.5, len(feature_importances_df) * 0.22))))
 plt.barh(feature_importances_df['feature'], feature_importances_df['coefficient'])
 plt.xlabel('Feature importance')
 plt.ylabel('Features')
 plt.title('Feature Importance for Logistic Regression Classification')
 plt.axvline(x=0, color='grey', linestyle='--', linewidth=0.8)
 plt.tight_layout()
-# plt.show()
+plt.show()
