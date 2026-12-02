@@ -19,7 +19,7 @@ GHIDRASSIST_ZIP = Path(
 ).resolve()
 
 # path for the extraction script
-EXTRACTION_SCRIPT_PATH = Path("feature-extraction-code/scripts_for_ghidra/combined_extraction.py")
+EXTRACTION_SCRIPT_PATH = Path("feature-extraction-code/combined_extraction.py")
 MATERIALIZATION_SCRIPT_PATH = Path("feature-extraction-code/scripts_for_ghidra/combined_materialization.py")
 DATASET_BUILDER_SCRIPT_PATH = Path("feature-extraction-code/scripts_for_ghidra/dataset_builder.py")
 
