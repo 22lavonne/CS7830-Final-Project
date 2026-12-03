@@ -1,4 +1,6 @@
-# CS7830-Final-Project
+# CS7830-Final-Project: Malware Classification using Machine Learning
+This project uses the logistic regression, random forest, and neural network machine learning models for the purpsoe of malware classification. The dataset used contains a repository of Unix based executables, both malicious and benign, and the ontology from my research was used to extract the features from these executables for the models to use.
+
 The code in this repository contains files that utilize the logistic regression, random forest, and neural network machine learning algorithms, as well as the code required for the feature extraction from the executables. The machine learning models were implemented through sklearn, with the tutorials that were used and adapted included in a link to the top of each of those three files.
 
 ## Directory Information
